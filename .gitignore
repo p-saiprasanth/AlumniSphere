@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+demo-credentials.txt
+backend/demo-credentials.txt
+
+# Build output
+frontend/dist/
+frontend/build/
+
+# External / Large local archives (excluded from Git repository)
+JAVA_project.zip
+project overview (1).mp4
+scratch/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
