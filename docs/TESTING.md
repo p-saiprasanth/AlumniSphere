@@ -53,3 +53,18 @@ npm audit --omit=dev
 
 - Live HTTPS/WSS smoke test across deployed Vercel and Render origins (desktop `1280×800` and mobile `390×844`).
 - Live external service verification once credentials are configured: MongoDB Atlas, Resend email delivery, Cloudflare Turnstile Siteverify, Cloudflare R2 bucket upload/download/delete, and Sentry event ingestion.
+
+## Independent repository verification — 27 December 2026
+
+A fresh checkout of the uploaded source was tested using Node.js 24.24.0 and npm 11.21.3 with isolated dependency caches. Both lockfile installations completed (`npm ci --ignore-scripts --no-audit --no-fund`).
+
+| Check | Independent result |
+| --- | --- |
+| Unit tests | 8/8 passed |
+| HTTP security regression | 13/13 passed |
+| Authentication hardening | 6/6 passed |
+| Frontend ESLint | Passed |
+| Frontend production build | Passed |
+| Real MongoDB and Socket.IO suites | Not independently rerun; local MongoDB process could not start in the verification environment |
+
+The checked source is the academic project, not a verified production deployment. No real credentials or personal records were used. The original recorded results above remain separate from these independent checks.
