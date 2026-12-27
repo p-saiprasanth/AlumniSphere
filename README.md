@@ -57,7 +57,7 @@ node test-socketio-regression.js
 
 From `frontend/`, run `npm run lint` and `npm run build`.
 
-The project's [testing guide](docs/TESTING.md) records 41/41 backend checks and a successful frontend lint/build on 27 December 2026. These reported results have not yet been independently rerun for this GitHub upload. Live external services and deployed HTTPS/WSS flows require separate verification.
+**Independent local verification:** all 27 unit, HTTP security and authentication tests passed; frontend lint and production build passed. The [testing guide](docs/TESTING.md) also records 14 additional MongoDB/Socket.IO tests from the project's original run. A separate MongoDB integration rerun could not be completed in the current test environment. Live external services and deployed HTTPS/WSS flows require separate verification.
 
 ## Documentation
 
