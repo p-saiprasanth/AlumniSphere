@@ -1,84 +1,68 @@
 # AlumniSphere
 
-A full-stack MERN alumni networking and mentorship platform connecting students and alumni for networking, mentorship, career opportunities, and real-time messaging.
-
-![React](https://img.shields.io/badge/React-19-51604F) ![Vite](https://img.shields.io/badge/Vite-8-51604F) ![Node.js](https://img.shields.io/badge/Node.js-20%2B-51604F) ![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose%209-51604F) ![Socket.IO](https://img.shields.io/badge/Socket.IO-4-51604F)
+A full-stack alumni networking and mentorship platform connecting students and alumni through profiles, professional connections, mentorship, career opportunities and real-time messaging.
 
 ## Features
 
-- **Authentication & Session Security:** Student/alumni registration (`403` on public `admin`), 12-round `bcryptjs`, 15m in-memory access JWTs + rotating `HttpOnly` refresh cookies (`as_refresh`), atomic multi-tab refresh (`409 REFRESH_RACE` grace window), family reuse detection, CSRF protection, immediate Socket.IO revocation on `logout-all`/password change/password reset/deletion, and per-account brute-force backoff.
-- **Email Verification & Password Recovery:** Optional Resend integration (`/verify-email`, `/forgot-password`, `/reset-password`) using SHA-256 hashed single-use expiring tokens and generic anti-enumeration responses.
-- **Directory, Profiles & Connections:** Search/filter alumni directory with caller-scoped relationship statuses, positive field projections, profile editing, and connection request workflows.
-- **Mentorship:** Request, filter (`all`, `sent`, `received`), accept, or reject mentorships with automatic bidirectional connections on acceptance.
-- **Real-Time Messaging:** Socket.IO messaging with REST fallback, typing indicators, online presence, read receipts, reconnection, and paginated history (`50+` messages). Unsafe inline attachments are rejected.
-- **Opportunities & Notifications:** Post, filter, bookmark, and apply to opportunities; real-time synchronized notification badges via shared `NotificationContext` with ownership-scoped `markAsRead`.
-- **Admin Dashboard:** Role-protected management panel with search, role updates (last-admin protection), cascading deletion, and append-only `AdminAuditLog`.
-- **Optional External Services:** Cloudflare Turnstile (with token reset), Cloudflare R2 private storage (magic-byte validated, `malwareScanning: false`), and Sentry (PII/URL/breadcrumb scrubbing). Inactive safely without credentials.
+- Student and alumni accounts, profiles and searchable directory.
+- Connection requests and mentorship workflows.
+- Real-time chat, typing indicators, presence and message history.
+- Career opportunities, bookmarks and notifications.
+- Role-protected admin management and audit logging.
+- Session security with short-lived JWTs, rotating refresh tokens, CSRF protection and rate limits.
 
-## Documentation
+## Tech Stack
 
-- [Architecture Overview](docs/ARCHITECTURE.md) — stack, database models, authentication flow, and UI design system
-- [Security Controls & Limitations](docs/SECURITY.md) — OWASP ASVS 5.0 controls, WebShield review summary, and known limitations
-- [API Reference](docs/API_REFERENCE.md) — endpoints, auth requirements, and access rules
-- [Deployment Guide](docs/DEPLOYMENT.md) — MongoDB Atlas, Render, Vercel, same-site cookies, and env vars
-- [Testing Guide](docs/TESTING.md) — automated test commands and latest verified results
+| Layer | Technologies |
+| --- | --- |
+| Frontend | React 19, Vite 8, Tailwind CSS, React Router |
+| Backend | Node.js, Express, Socket.IO |
+| Database | MongoDB, Mongoose |
+| Optional services | Resend, Cloudflare Turnstile, Cloudflare R2, Sentry |
 
-## Quick Start
+## Getting Started
 
-### Prerequisites
-- Node.js `>=20.19.0`
-- Local MongoDB (`127.0.0.1:27017`) or MongoDB Atlas URI
+Requires Node.js >=20.19.0 (compatible with Vite 8) and a dedicated local MongoDB database.
 
-### 1. Backend
+### Backend
 
 ```bash
 cd backend
 npm ci
 ```
 
-Copy `backend/.env.example` to `backend/.env` and set `MONGO_URI`, `JWT_SECRET` (≥32 random chars), and `CORS_ORIGIN=http://localhost:5173`. Then start:
+Copy `.env.example` to `.env`. Set `MONGO_URI`, a random 32+ character `JWT_SECRET` and `CORS_ORIGIN=http://localhost:5173`. Start with `npm start`.
 
-```bash
-npm start
-```
+### Frontend
 
-Optional development seed (refuses to run when `NODE_ENV=production`):
-
-```powershell
-$env:ALLOW_DEMO_SEED="true"
-$env:DEMO_USER_PASSWORD="<choose-a-strong-dev-password>"
-node seed.js --confirm-dev-seed
-```
-
-### 2. Frontend
+In another terminal from the repository root:
 
 ```bash
 cd frontend
 npm ci
 ```
 
-Copy `frontend/.env.example` to `frontend/.env`, set `VITE_API_URL=http://localhost:5000/api` and `VITE_SOCKET_URL=http://localhost:5000`, then run:
+Copy `.env.example` to `.env`, set `VITE_API_URL=http://localhost:5000/api` and `VITE_SOCKET_URL=http://localhost:5000`, then run `npm run dev`.
+
+Open http://localhost:5173. Use a dedicated local database and synthetic test accounts.
+
+## Testing
 
 ```bash
-npm run dev
-```
-
-## Verification
-
-```bash
-# Backend unit (8) + security (13) + auth hardening (6)
-cd backend && npm test
-
-# Real MongoDB integration (5) & Socket.IO regression (9)
+cd backend
+npm test
 node test-real-mongo-auth.js
 node test-socketio-regression.js
-
-# Frontend ESLint & production build
-cd ../frontend && npx eslint . && npm run build
 ```
 
-See [docs/TESTING.md](docs/TESTING.md) for the complete verified test summary and [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for Vercel, Render, and Atlas deployment instructions.
+From `frontend/`, run `npm run lint` and `npm run build`.
 
-## License
+The project's [testing guide](docs/TESTING.md) records 41/41 backend checks and a successful frontend lint/build on 27 December 2026. These reported results have not yet been independently rerun for this GitHub upload. Live external services and deployed HTTPS/WSS flows require separate verification.
 
-Built for academic and portfolio showcase.
+## Documentation
+
+- [Architecture](docs/ARCHITECTURE.md)
+- [API Reference](docs/API_REFERENCE.md)
+- [Security controls and limitations](docs/SECURITY.md)
+- [Deployment guide](docs/DEPLOYMENT.md)
+- [Testing guide](docs/TESTING.md)
